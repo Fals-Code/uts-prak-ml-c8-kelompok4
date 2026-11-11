@@ -1,0 +1,34 @@
+{
+  "selected_model": "xgboost",
+  "selected_display": "XGBoost",
+  "selection_basis": "Mean CV RMSE (TimeSeriesSplit 5 fold, training saja); tie-break R2 CV lalu MAE CV.",
+  "selection_reason": "RMSE CV terendah",
+  "cv_mean_rmse": {
+    "xgboost": 5.406863028133199,
+    "lightgbm": 5.509848610898866
+  },
+  "cv_mean_r2": {
+    "xgboost": 0.5029821332247966,
+    "lightgbm": 0.4831936062658369
+  },
+  "cv_mean_mae": {
+    "xgboost": 4.099111051193816,
+    "lightgbm": 4.181892028826589
+  },
+  "test_rmse": {
+    "xgboost": 0.8042421124593667,
+    "lightgbm": 0.8197445968488948
+  },
+  "persistence_test_rmse": 0.7417397364823904,
+  "test_rmse_vs_persistence_percent": {
+    "xgboost": 8.4264564648223,
+    "lightgbm": 10.516473168396343
+  },
+  "beats_persistence_on_test": {
+    "xgboost": false,
+    "lightgbm": false
+  },
+  "n_test": 342,
+  "metrics_reproduced_from_predictions": true,
+  "note": "Test set tidak dipakai untuk memilih model. Tidak ada model yang mengungguli persistence pada test set; R2 tinggi saja bukan bukti keunggulan forecasting."
+}
