@@ -43,3 +43,9 @@ Thumbs.db
 # Dataset dan arsip lokal di root bukan bagian dari Week 08
 /data/
 /*.zip
+/UAS/data/
+/UAS/artifacts/
+/.venv-uas/
+/UAS_run.log
+/UAS_run_venv.log
+/UAS_run_scenario2.log
