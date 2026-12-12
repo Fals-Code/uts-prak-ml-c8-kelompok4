@@ -132,7 +132,7 @@ def tune_cnn(X_train, y_train, seed=SEED, epochs=12, X_val=None, y_val=None):
         model.compile(optimizer=tf.keras.optimizers.Adam(config["learning_rate"]),
                       loss="binary_crossentropy", metrics=[tf.keras.metrics.AUC(name="auc")])
         model.fit(X_train[..., None], np.asarray(y_train), validation_data=(X_val[..., None], np.asarray(y_val)),
-                  epochs=epochs, batch_size=2048, class_weight={0: 1, 1: 100},
+                  epochs=epochs, batch_size=2048,
                   callbacks=[tf.keras.callbacks.EarlyStopping(monitor="val_auc", mode="max", patience=3,
                                                                restore_best_weights=True)], verbose=0)
         score = float(roc_auc_score(y_val, model.predict(X_val[..., None], verbose=0).ravel()))
@@ -155,11 +155,12 @@ def run_scenario(scenario, X_train, X_test, y_train, y_test, config, directory,
         prepared = prepare_fit_validation_test(X_train, X_test, y_train, seed)
         X_fit, X_val, y_fit, y_val, scaler = (prepared[k] for k in
             ("train_features", "validation_features", "train_labels", "validation_labels", "scaler"))
+        X_test = prepared["test_features"]
     model = build_cnn(X_fit.shape[1], config)
     model.compile(optimizer=tf.keras.optimizers.Adam(config["learning_rate"]), loss="binary_crossentropy")
     start = time.perf_counter()
     history = model.fit(X_fit[..., None], np.asarray(y_fit, dtype="int8"), epochs=epochs, batch_size=2048,
-              validation_data=(X_val[..., None], np.asarray(y_val)), class_weight={0: 1, 1: 100},
+              validation_data=(X_val[..., None], np.asarray(y_val)),
               callbacks=[tf.keras.callbacks.EarlyStopping(monitor="val_loss", patience=3,
                                                            restore_best_weights=True)], verbose=0)
     train_time = time.perf_counter() - start
