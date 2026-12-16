@@ -44,6 +44,7 @@ Thumbs.db
 /data/
 /*.zip
 /UAS/data/
+/UAS/creditcard.csv
 /UAS/artifacts/
 /.venv-uas/
 /UAS_run.log
