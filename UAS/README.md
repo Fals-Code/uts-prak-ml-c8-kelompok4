@@ -13,3 +13,15 @@ The pipeline removes exact duplicate rows before splitting, then makes one strat
 `UAS/pipeline.py`: `split_data(frame)`, `save_split(split, directory)`, `scale_data(X_train, X_test)`, `pca_data(X_train_scaled, X_test_scaled, variance=0.95)`, `resample_training(X_train, y_train, method)` (`smote` or `rus`), `build_cnn(feature_count, config)`, and `run_scenario(...)`. Resampling helpers accept only the training arrays; never sample the test set. For Scenarios 5–6 use scale → PCA → resample training only → CNN. `UAS/artifacts/split/manifest.json` records the canonical split.
 
 Run the focused checks with `python -m pytest UAS/tests -q`. `UAS/results/falah_metrics.csv` contains the shareable final metrics produced by the same runner. Scenarios 3-6 and final cross-scenario selection remain the responsibility of the other group members.
+## Skenario 5 dan 6 serta aplikasi
+
+Model dan dataset tidak disertakan di Git. Untuk clone baru, letakkan creditcard.csv di folder UAS dan jalankan `python build_ui.py` dari folder tersebut untuk membuat model demo S3. Jika model sudah tersedia, langsung jalankan `python -m streamlit run app.py`. Aplikasi memakai artefak tersimpan dan tidak membutuhkan dataset penuh. Pilih Normal atau Fraud lalu Prediksi. Unggahan CSV memerlukan Time, V1 sampai V28 dan Amount. Kolom Class tidak masuk ke model.
+
+Lingkungan lokal Python 3.14 tercatat di requirements-azzam.txt. requirements.txt lama ditujukan untuk lingkungan Falah. Gunakan lingkungan terpisah bila perlu. Untuk eksperimen letakkan creditcard.csv di folder ini. Skrip asli Falah dan Jamal menggunakan data/raw/creditcard.csv.
+
+- `python run_azzam.py` membuat ulang split dari CSV lalu melatih S5 dan S6. Hasil lokal kedua skenario akan diganti.
+- `python compare.py` memvalidasi matriks dan AUC S5–6 lalu menggabungkan tiga CSV asli. S3 dipilih berdasarkan recall dan ROC-AUC. S2 paling tinggi untuk F1.
+- `python build_ui.py` opsional, melatih ulang S3 khusus demo ke artifacts/ui dan results/ui_metrics.csv. Lewati jika model S3 sudah tersedia.
+- `python check_ui.py` menguji satu contoh normal dan satu contoh fraud di results/contoh.csv dan membuat gambar ringkasan dari Streamlit AppTest. Gambar test_* bukan tangkapan layar browser.
+- `python -m pytest -q` menjalankan uji pipeline dari folder bernama UAS.
+- ZIP kode belum berisi PDF laporan, dataset penuh, artefak asli S1–4 maupun tabel tuning asli.
